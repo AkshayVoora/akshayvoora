@@ -10,6 +10,6 @@
   </a>
 </p>
 
-I'm an AI intern at [Matson](https://www.matson.com) (NYSE: MATX), an ocean shipping company, and a computer science senior at Arizona State.
+I'm an AI intern at [Matson](https://www.matson.com) (NYSE: MATX), an ocean shipping company, and a computer science senior at Arizona State University.
 
 **Connect with me** on [LinkedIn](https://www.linkedin.com/in/avoora), or see more at [akshayvoora.com](https://akshayvoora.com).
