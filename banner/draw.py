@@ -3,7 +3,7 @@
   python3 banner/draw.py                     reads the contribution graph (needs GITHUB_TOKEN)
   python3 banner/draw.py --demo 5 0 27 876   today, yesterday, last 7 days, last year
 
-To show a logo beside the employer's name, add banner/logo.svg or banner/logo.png.
+With banner/logo.svg or banner/logo.png present, the logo stands in for the employer's name.
 Font: Hanken Grotesk, SIL Open Font License (OFL.txt).
 """
 import argparse, base64, datetime as dt, hashlib, json, math, os, random, re, struct, urllib.request, zlib
@@ -160,8 +160,8 @@ def card(phone, today, yesterday, week, year, hour):
     ny, ns = (74, 44) if phone else (106, 50)
     rs, fs = (18, 14.5) if phone else (18, 15.5)
     ry = ny + (42 if phone else 40); fy = ry + 32
-    mark = logo(); mh = 17; mw = mh * mark[1] if mark else 0; gap = mw + 7 if mark else 0
-    cw = width(EMPLOYER, rs, 700) + gap; cx = tx + width(ROLE, rs, 400) + 14
+    mark = logo(); mh = 19; mw = mh * mark[1] if mark else 0
+    cw = mw or width(EMPLOYER, rs, 700); cx = tx + width(ROLE, rs, 400) + 14
     bs = 14.5; bw = width(BUBBLE, bs, 700) + 32
     bx, by = (sx-150, sy-170) if phone else (sx-168, sy-158)
     sh, hd = ship(n, mood)
@@ -194,7 +194,7 @@ text{{font-family:HG,ui-sans-serif,system-ui,sans-serif;letter-spacing:-.01em}}
 <g class="say"><path d="{box(bx, by, bw, 31, 15, 41, 1)}" fill="{TEAL}"/><path d="M{bx+bw-46} {by+28}l15 0l-1 13z" fill="{TEAL}"/><text x="{bx+bw/2}" y="{by+20.7}" text-anchor="middle" font-size="{bs}" font-weight="700" fill="{INK}">{BUBBLE}</text></g>
 <text x="{tx-2}" y="{ny}" font-size="{ns}" font-weight="700" fill="{CREAM}" style="letter-spacing:-.025em">{NAME}</text>
 <text x="{tx}" y="{ry}" font-size="{rs}" fill="{CREAM}">{ROLE}</text>
-<path d="{box(cx-3, ry-19, cw+22, 27, 6, 8, .9)}" fill="#24386B"/>{f'<image x="{cx+7}" y="{ry-14}" width="{mw:.1f}" height="{mh}" href="{mark[0]}"/>' if mark else ''}<text x="{cx+8+gap:.1f}" y="{ry}" font-size="{rs}" font-weight="700" fill="#EAF0FF">{EMPLOYER}</text>
+<path d="{box(cx-3, ry-19, cw+22, 27, 6, 8, .9)}" fill="{'#FBFAF6' if mark else '#24386B'}"/>{f'<image x="{cx+8}" y="{ry-15}" width="{mw:.1f}" height="{mh}" href="{mark[0]}"/>' if mark else f'<text x="{cx+8}" y="{ry}" font-size="{rs}" font-weight="700" fill="#EAF0FF">{EMPLOYER}</text>'}
 <text x="{tx}" y="{fy}" font-size="{fs}" fill="#A09D97">{FIELDS}</text>
 <text x="{sx if phone else sx+4}" y="{H-38 if phone else H-14}" text-anchor="middle" font-size="13" fill="#C9D3D8">{TOTALS}</text>
 <text x="{sx if phone else tx}" y="{H-17 if phone else H-14}" {'text-anchor="middle"' if phone else ''} font-size="13" fill="#97A4AD">{SCHOOL}</text>
