@@ -1,0 +1,28 @@
+name: ship
+on:
+  schedule:
+    - cron: "17 * * * *"
+  push:
+    branches: [main]
+    paths: ["banner/**", ".github/workflows/ship.yml"]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: ship
+jobs:
+  load:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: python3 banner/draw.py
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - name: Save the ship if it changed
+        run: |
+          git add assets
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Reload the ship"
+          git pull --rebase
+          git push
