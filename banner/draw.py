@@ -14,7 +14,7 @@ FIELDS = "AI agents, backend and distributed systems"
 # the strip along the bottom: label, colour of its tag, main line, small line
 STRIP = (
     ("NOW", "#86BDB2", "Building AI agents at Matson", "on the automation team"),
-    ("STUDYING", "#D996A8", "CS at Arizona State ’27", "4.0 GPA · AWS Cloud Practitioner"),
+    ("STUDYING", "#D996A8", "CS at Arizona State ’27", "4.0 GPA · 7x Dean’s List"),
     ("STACK", "#9D8FDB", "TypeScript · Python · Rust", "AWS · Kafka · Postgres · Kubernetes · MCP"),
 )
 USER = "AkshayVoora"
