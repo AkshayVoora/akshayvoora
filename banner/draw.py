@@ -11,7 +11,12 @@ from pathlib import Path
 
 NAME, ROLE, EMPLOYER = "Akshay Voora", "AI intern at", "Matson"
 FIELDS = "AI agents, backend and distributed systems"
-SCHOOL = "Arizona State CS · class of 2027"
+# the strip along the bottom: label, colour of its tag, main line, small line
+STRIP = (
+    ("NOW", "#86BDB2", "Building AI agents at Matson", "on the automation team"),
+    ("STUDYING", "#D996A8", "CS at Arizona State ’27", "4.0 GPA · AWS Cloud Practitioner"),
+    ("STACK", "#9D8FDB", "TypeScript · Python · Rust", "AWS · Kafka · Postgres · Kubernetes · MCP"),
+)
 USER = "AkshayVoora"
 PHOENIX = dt.timezone(dt.timedelta(hours=-7))  # no daylight saving in Arizona
 EVENING = 18  # until then, a day with nothing yet shows yesterday's cargo
@@ -151,10 +156,22 @@ def wave(w, y, amp, period, bottom, fill, cls, phase=0):
         pts.append(f"{x:.0f} {y+amp*math.sin(a+phase)+amp*.3*math.sin(3*a+phase*2):.1f}"); x += 6
     return f'<path class="{cls}" d="M{"L".join(pts)}L{w+period} {bottom}L{-period} {bottom}Z" fill="{fill}"/>'
 
+def strip(top, phone):
+    out = [f'<path d="M{28 if phone else 46} {top+2}H{372 if phone else 784}" stroke="{CREAM}" stroke-opacity=".22" stroke-width="1.5" stroke-dasharray="2 7" stroke-linecap="round"/>']
+    for i, (label, colour, main, small) in enumerate(STRIP):
+        x, y = (28, top + 16 + i * 74) if phone else ((46, 336, 558)[i], top + 16)
+        out.append(f'<path d="{box(x, y, width(label, 11, 700) + len(label) * .9 + 16, 18, 4, 60 + i, .7)}" fill="{colour}"/>'
+                   f'<text x="{x+8}" y="{y+13}" font-size="11" font-weight="700" fill="{INK}" style="letter-spacing:.07em">{label}</text>'
+                   f'<text x="{x}" y="{y+39}" font-size="15" font-weight="700" fill="{CREAM}">{main}</text>'
+                   f'<text x="{x}" y="{y+57}" font-size="12.5" fill="#A9B4BC">{small}</text>')
+    return "".join(out)
+
+
 def card(phone, today, yesterday, week, year, hour):
     n, mood, BUBBLE = load(today, yesterday, hour)
     TOTALS = f"{week:,} containers this week · {year:,} in the last year"
     W, H = (400, 462) if phone else (830, 260)
+    scene, H = H - (20 if phone else 0), H - (20 if phone else 0) + (240 if phone else 94)
     sx, sy, sc = (200, 362, .94) if phone else (630, 192, .97)
     tx = 28 if phone else 46
     ny, ns = (74, 44) if phone else (106, 50)
@@ -165,7 +182,7 @@ def card(phone, today, yesterday, week, year, hour):
     bs = 14.5; bw = width(BUBBLE, bs, 700) + 32
     bx, by = (sx-150, sy-170) if phone else (sx-168, sy-158)
     sh, hd = ship(n, mood)
-    alt = f"{NAME}. {ROLE} {EMPLOYER}. {FIELDS}. A small cargo ship with a {mood} face carries {n} container{'s' if n > 1 else ''} and says: {BUBBLE} {TOTALS}."
+    alt = f"{NAME}. {ROLE} {EMPLOYER}. {FIELDS}. Now: {STRIP[0][2]}, {STRIP[0][3]}. Studying: {STRIP[1][2]}, {STRIP[1][3]}. Stack: {STRIP[2][2]} · {STRIP[2][3]}. A small cargo ship with a {mood} face carries {n} container{'s' if n > 1 else ''} and says: {BUBBLE} {TOTALS}."
     return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" aria-label="{alt}"><style>
 @font-face{{font-family:HG;font-weight:400 700;src:url(data:font/woff2;base64,{F}) format('woff2')}}
 text{{font-family:HG,ui-sans-serif,system-ui,sans-serif;letter-spacing:-.01em}}
@@ -196,8 +213,8 @@ text{{font-family:HG,ui-sans-serif,system-ui,sans-serif;letter-spacing:-.01em}}
 <text x="{tx}" y="{ry}" font-size="{rs}" fill="{CREAM}">{ROLE}</text>
 <path d="{box(cx-3, ry-19, cw+22, 27, 6, 8, .9)}" fill="{'#FBFAF6' if mark else '#24386B'}"/>{f'<image x="{cx+8}" y="{ry-15}" width="{mw:.1f}" height="{mh}" href="{mark[0]}"/>' if mark else f'<text x="{cx+8}" y="{ry}" font-size="{rs}" font-weight="700" fill="#EAF0FF">{EMPLOYER}</text>'}
 <text x="{tx}" y="{fy}" font-size="{fs}" fill="#A09D97">{FIELDS}</text>
-<text x="{sx if phone else sx+4}" y="{H-38 if phone else H-14}" text-anchor="middle" font-size="13" fill="#C9D3D8">{TOTALS}</text>
-<text x="{sx if phone else tx}" y="{H-17 if phone else H-14}" {'text-anchor="middle"' if phone else ''} font-size="13" fill="#97A4AD">{SCHOOL}</text>
+<text x="{sx if phone else sx+4}" y="{scene-14}" text-anchor="middle" font-size="13" fill="#C9D3D8">{TOTALS}</text>
+{strip(scene, phone)}
 <rect width="{W}" height="{H}" fill="url(#grain)"/></g></svg>'''
 
 
