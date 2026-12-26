@@ -7,7 +7,7 @@
   </a>
 </p>
 
-I'm an AI intern at [Matson](https://www.matson.com), an ocean shipping company, and a computer science senior at Arizona State. My AI agents are used by 300+ employees across the company, and I've trained 80+ to build their own.
+I'm an AI intern at [Matson](https://www.matson.com), an ocean shipping company, and a computer science senior at Arizona State.
 
 **Also in the hold**
 
