@@ -4,8 +4,8 @@
 <p>
   <a href="https://akshayvoora.com">
     <picture>
-      <source media="(max-width: 500px)" srcset="assets/ship-phone.5e2d0e06.svg">
-      <img alt="Akshay Voora, AI intern at Matson. A small cargo ship with a face sails beside the words. Its containers and its mood follow my commits." src="assets/ship.6a2212d3.svg" width="830">
+      <source media="(max-width: 500px)" srcset="assets/ship-phone.ee7e111a.svg">
+      <img alt="Akshay Voora, AI intern at Matson. A small cargo ship with a face sails beside the words. Its containers and its mood follow my commits." src="assets/ship.55982624.svg" width="830">
     </picture>
   </a>
 </p>
