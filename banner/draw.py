@@ -6,7 +6,7 @@
 To show a logo beside the employer's name, add banner/logo.svg or banner/logo.png.
 Font: Hanken Grotesk, SIL Open Font License (OFL.txt).
 """
-import argparse, base64, datetime as dt, json, math, os, random, re, struct, urllib.request, zlib
+import argparse, base64, datetime as dt, hashlib, json, math, os, random, re, struct, urllib.request, zlib
 from pathlib import Path
 
 NAME, ROLE, EMPLOYER = "Akshay Voora", "AI intern at", "Matson"
@@ -31,6 +31,7 @@ def counts():
     weeks = json.load(urllib.request.urlopen(req, timeout=30))["data"]["user"]["contributionsCollection"]["contributionCalendar"]["weeks"]
     days = {d["date"]: d["contributionCount"] for w in weeks for d in w["contributionDays"]}
     today = dt.datetime.now(PHOENIX).date()
+    print("calendar ends:", sorted(days.items())[-4:])
     ago = lambda n: days.get((today - dt.timedelta(days=n)).isoformat(), 0)
     return ago(0), ago(1), sum(ago(n) for n in range(7)), sum(days.values())
 
@@ -200,6 +201,24 @@ text{{font-family:HG,ui-sans-serif,system-ui,sans-serif;letter-spacing:-.01em}}
 <rect width="{W}" height="{H}" fill="url(#grain)"/></g></svg>'''
 
 
+def publish(cards, out):
+    """Saves each picture under a name that changes with its content, so no cache can
+    show yesterday's ship, and points the README beside the folder at the new names."""
+    readme = out.parent / "README.md"
+    text = readme.read_text() if readme.exists() else None
+    for name, svg in cards.items():
+        file = f"{name}.{hashlib.sha256(svg.encode()).hexdigest()[:8]}.svg"
+        same = re.compile(rf"{name}(\.[0-9a-f]{{8}})?\.svg")
+        for old in out.iterdir():
+            if same.fullmatch(old.name):
+                old.unlink()
+        (out / file).write_text(svg)
+        if text is not None:
+            text = re.sub(rf"(?<={out.name}/){same.pattern}", file, text)
+    if text is not None:
+        readme.write_text(text)
+
+
 if __name__ == "__main__":
     a = argparse.ArgumentParser()
     a.add_argument("--demo", type=int, nargs=4)
@@ -209,5 +228,4 @@ if __name__ == "__main__":
     F, G = base64.b64encode((HERE / "font.woff2").read_bytes()).decode(), grain()
     found = a.demo or counts()
     print("today, yesterday, week, year:", *found)
-    for name, phone in (("ship.svg", False), ("ship-phone.svg", True)):
-        (a.out / name).write_text(card(phone, *found, a.hour))
+    publish({name: card(phone, *found, a.hour) for name, phone in (("ship", False), ("ship-phone", True))}, a.out)
